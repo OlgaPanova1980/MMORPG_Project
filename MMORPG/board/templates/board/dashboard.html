@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+</head>
+<body>
+    <h1>Отклики на ваши объявления</h1>
+    <a href="{% url 'index' %}">На главную</a>
+    <hr>
+    {% for r in responses %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <p><strong>К объявлению:</strong> {{ r.ad.title }}</p>
+            <p><strong>От кого:</strong> {{ r.author.username }}</p>
+            <p><strong>Текст:</strong> {{ r.text }}</p>
+            <p><strong>Статус:</strong> {% if r.status %}Принят{% else %}На рассмотрении{% endif %}</p>
+            {% if not r.status %}
+                <a href="{% url 'accept_response' r.id %}">Принять</a> |
+            {% endif %}
+            <a href="{% url 'delete_response' r.id %}" style="color: red;">Удалить</a>
+        </div>
+    {% empty %}
+        <p>Вам пока никто не откликался.</p>
+    {% endfor %}
+</body>
+</html>

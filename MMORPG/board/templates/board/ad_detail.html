@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ad.title }}</title>
+</head>
+<body>
+    <h1>{{ ad.title }}</h1>
+    <p>Категория: {{ ad.category.name }} | Автор: {{ ad.author.username }}</p>
+    <div>{{ ad.text|safe }}</div>
+    <hr>
+    <a href="{% url 'response_create' ad.id %}">Оставить отклик</a> | <a href="{% url 'index' %}">На главную</a>
+    <h3>Отклики:</h3>
+    {% for r in responses %}
+        <p><strong>{{ r.author.username }}:</strong> {{ r.text }}
+        {% if r.status %}(Принят){% endif %}</p>
+    {% empty %}
+        <p>Откликов пока нет.</p>
+    {% endfor %}
+</body>
+</html>

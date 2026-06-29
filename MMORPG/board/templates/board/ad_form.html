@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать объявление</title>
+    {{ form.media }}
+</head>
+<body>
+    <h1>Новое объявление</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Опубликовать</button>
+    </form>
+    <br>
+    <a href="{% url 'index' %}">Назад на главную</a>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Доска объявлений MMORPG</title>
+</head>
+<body>
+    <h1>Доска объявлений MMORPG фанатов</h1>
+    <a href="{% url 'ad_create' %}">Добавить новое объявление</a> |
+    <a href="{% url 'dashboard' %}">Личный кабинет (Отклики)</a>
+    <hr>
+    {% for ad in ads %}
+        <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+            <h2><a href="{% url 'ad_detail' ad.id %}">{{ ad.title }}</a></h2>
+            <p><strong>Категория:</strong> {{ ad.category.name }} | <strong>Автор:</strong> {{ ad.author.username }}</p>
+            <div>{{ ad.text|safe }}</div>
+            <small>Опубликовано: {{ ad.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>Объявлений пока нет.</p>
+    {% endfor %}
+</body>
+</html>
+
